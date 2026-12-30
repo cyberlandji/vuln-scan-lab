@@ -116,7 +116,7 @@ After: Docker enabled routing for containers and compensated with a DROP policy.
 
 ## 7. Gaps found
 
-Concepts I met for the first time — explained in detail in `vl-concepts-gaps.md`:
+Concepts I met for the first time (kept in my private study notes)
 
 - **Stateful filtering / conntrack states** — NEW, ESTABLISHED, **RELATED**, INVALID. I reasoned my way to "block SYN, allow SYN-ACK" but didn't know the mechanism or that ICMP errors need RELATED.
 - **UDP replies** — connectionless, but still tracked; closed ports answer with ICMP.
