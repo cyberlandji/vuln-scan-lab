@@ -1,0 +1,13 @@
+# Private notes — not published
+notes-private/
+
+# Never commit secrets
+*.key
+*.pem
+id_*
+*.env
+
+# Editor / OS clutter
+*.swp
+*~
+.DS_Store
