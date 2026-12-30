@@ -1,0 +1,15 @@
+# /etc/systemd/system/vl-firewall.service
+# Loads the host firewall before the network comes up (no unprotected window at boot).
+# Docker never touches the INPUT chain, so no ordering against docker.service is needed.
+[Unit]
+Description=VL scanner host firewall (own chains, Docker-safe)
+Wants=network-pre.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vl-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
