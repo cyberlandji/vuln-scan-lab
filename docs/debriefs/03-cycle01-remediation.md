@@ -16,7 +16,7 @@ Full triage, decision table and rescan comparison: [`scans/greenbone/01-baseline
 | Remediation | 5 fixes (4 remediations, 1 mitigation), each with before/after evidence |
 | Persistence check | msf2 rebooted → all 5 fixes re-verified (`06-post-reboot-verification.txt`) |
 | Verification scan `02-verify-msf2` | **53 findings** (6 / 5 / 36 / 6) · 12 gone, 0 new · Tomcat crashed mid-scan → 8180 results invalid |
-| Tomcat retest | clean restart, 50-request load test passed · targeted rescan `03-verify-tomcat` |
+| Tomcat retest | clean restart, 50-request load test passed · targeted rescan `03-verify-tomcat` (7 min, Tomcat stable): default credentials absent → **Fix 4 verified by scanner**; unfixed cal2.jsp XSS back → report 02's "gone" confirmed false |
 
 ## 2. Prioritisation — why these five
 

@@ -113,14 +113,16 @@ Task `02-verify-msf2` — same target, same scan config (Full and fast), unauthe
 | DistCC RCE | 3632 | 9.3 | Fix 2 | scan ✔ + nmap ✔ |
 | Ingreslock backdoor | 1524 | 10.0 | Fix 3 | scan ✔ + nmap ✔ |
 | PHP-CGI argument injection (Active Check, CVE-2012-1823) | 80 | 7.5 | Fix 5 (mitigation) | scan ✔ + manual exploit check ✔ |
-| Tomcat Server Administration default credentials | 8180 | 10.0 | Fix 4 | **manual only** (curl 401) — scan not conclusive, see below |
-| Tomcat Manager/Host Manager default credentials | 8180 | 9.8 | Fix 4 | **manual only** — scan not conclusive |
-| HTTP brute force default credentials | 8180 | 9.8 | Fix 4 | **manual only** — scan not conclusive |
-| Tomcat cal2.jsp XSS (Active Check) | 8180 | 4.3 | **not fixed** — gone only because Tomcat was down | ✗ false "gone" |
+| Tomcat Server Administration default credentials | 8180 | 10.0 | Fix 4 | manual ✔ + targeted rescan 03 ✔ |
+| Tomcat Manager/Host Manager default credentials | 8180 | 9.8 | Fix 4 | manual ✔ + targeted rescan 03 ✔ |
+| HTTP brute force default credentials | 8180 | 9.8 | Fix 4 | manual ✔ + targeted rescan 03 ✔ |
+| Tomcat cal2.jsp XSS (Active Check) | 8180 | 4.3 | **not fixed** — gone only because Tomcat was down | ✗ false "gone" — back in rescan 03 |
 
 **Scan quality issue — port 8180.** Tomcat (Java process under `jsvc`) crashed during the scan (~14:27, `NullPointerException` in `RealmBase.findSecurityConstraints` in syslog), was respawned by its jsvc supervisor in a hung state, and HTTP plugins against it timed out (61 errors vs 1 in the baseline). Tomcat was stopped completely at 17:08 for the rest of the scan. Consequence: every 8180 result in report 02 is **not a valid verification** — the cal2.jsp XSS proves it (nothing was changed there, yet it "disappeared"). Fix 4 rests on the manual checks (`04-tomcat-curl-after.txt`, `06-post-reboot-verification.txt`) until a targeted 8180 rescan (`03-verify-tomcat`) is done.
 
 **Tomcat retest (17:55):** clean restart, then `/` 200 · manager with `tomcat:tomcat` 401 · 50 rapid requests all 401 · `/` still 200 (`08-tomcat-retest-load.txt`). The empty user database alone does not crash Tomcat — the crash needs scanner-specific load.
+
+**Targeted rescan `03-verify-tomcat` (18:52–18:59, port list `T:8180`, Full and fast):** 0 Critical / 0 High / 2 Medium / 2 Low · Tomcat stayed up the whole time. All three default-credential findings absent → **Fix 4 verified by the scanner**. `cal2.jsp XSS` is back (CVSS 4.3, never fixed) → confirms the plugins ran and that its absence in report 02 was false. Remaining 8180 finding: cleartext Basic Auth (Medium) — Tomcat still prompts for a login over HTTP, it just has no accounts. Report: `../03-verify-tomcat/03-verify-tomcat.{csv,pdf}`.
 
 **Expected vs actual:** a version-based PHP finding was expected to remain after the mitigation; the baseline only had the *active* check, so nothing version-based was left to stay. Prediction recorded as wrong.
 
