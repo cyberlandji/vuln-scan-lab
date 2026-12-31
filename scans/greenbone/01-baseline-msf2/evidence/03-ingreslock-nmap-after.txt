@@ -1,0 +1,10 @@
+# Nmap 7.94SVN scan initiated Thu Dec 31 11:52:14 2026 as: nmap -sV -p 1524 -oN /home/cyberlandji/evidence/03-ingreslock-nmap-after.txt 192.168.77.129
+Nmap scan report for 192.168.77.129
+Host is up (0.00024s latency).
+
+PORT     STATE  SERVICE    VERSION
+1524/tcp closed ingreslock
+MAC Address: 00:0C:29:B2:B6:D7 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec 31 11:52:14 2026 -- 1 IP address (1 host up) scanned in 0.20 seconds

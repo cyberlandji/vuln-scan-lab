@@ -1,0 +1,25 @@
+=== 06 post-reboot verification Thu Dec 31 13:54:25 CET 2026 ===
+--- nmap: backdoor ports should be closed, 80/8180 open ---
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-31 13:54 CET
+Nmap scan report for 192.168.77.129
+Host is up (0.00043s latency).
+
+PORT     STATE  SERVICE    VERSION
+21/tcp   closed ftp
+80/tcp   open   http       Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+1524/tcp closed ingreslock
+3632/tcp closed distccd
+6200/tcp closed lm-x
+8180/tcp open   http       Apache Tomcat/Coyote JSP engine 1.1
+MAC Address: 00:0C:29:B2:B6:D7 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 21.33 seconds
+--- Fix 4 Tomcat: / should be 200, manager with default creds 401 ---
+tomcat /: 200
+tomcat manager tomcat:tomcat: 401
+--- Fix 5 PHP-CGI: exploit should say no, ?-s 403, login 200 ---
+php: no
+php5: no
+login.php?-s: 403
+login.php: 200

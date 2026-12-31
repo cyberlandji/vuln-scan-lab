@@ -1,0 +1,12 @@
+# Nmap 7.94SVN scan initiated Thu Dec 31 11:26:57 2026 as: nmap -sV -p 21,3632,6200 -oN /home/cyberlandji/evidence/02-after-reboot-21-3632.txt 192.168.77.129
+Nmap scan report for 192.168.77.129
+Host is up (0.00027s latency).
+
+PORT     STATE  SERVICE VERSION
+21/tcp   closed ftp
+3632/tcp closed distccd
+6200/tcp closed lm-x
+MAC Address: 00:0C:29:B2:B6:D7 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec 31 11:26:57 2026 -- 1 IP address (1 host up) scanned in 0.20 seconds
