@@ -27,7 +27,7 @@ Design principles: management plane ≠ scan plane · controls enforced on the m
 docs/
 ├── install-checklist.md     step-by-step build log with decisions
 └── debriefs/                one debrief per session: findings, decisions, accepted risks
-configs/                     scanner host firewall script + systemd unit
+configs/                     scanner host firewall script + systemd unit · msf2-remediation.md (exact target changes)
 scans/
 ├── greenbone/
 │   ├── 01-baseline-msf2/    baseline report, triage.md, evidence/
@@ -68,4 +68,5 @@ Details: [triage](scans/greenbone/01-baseline-msf2/triage.md) · [debrief](docs/
 - [x] Cycle 01: baseline scan → triage (CVSS + KEV + EPSS + exposure) → remediate/mitigate → verify
 - [ ] Cycle A1: authenticated vs unauthenticated scan of msf2, deferred quick wins, scanner overrides
 - [ ] Cycle 02: real patching on a target with working updates — SLAs, change ticket, staged patch window, rescan
+- [ ] Comparison: Greenbone vs Nmap NSE (`--script "vuln and not dos"`) on the same target state — coverage, false positives, speed (replaces the parked Nessus comparison)
 - [ ] Phase 2: authenticated scan of a Windows endpoint, triaged from the Elastic Defend side ("scan or attack?")
