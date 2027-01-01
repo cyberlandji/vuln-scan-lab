@@ -110,11 +110,11 @@ vuln-scan-lab/
 ├── README.md
 ├── docs/ (install-checklist.md, debriefs/)
 ├── scans/
-│   ├── greenbone/01-baseline-msf2/
-│   └── nmap-nse/                ← planned, replaces nessus/ · same cycle names
+│   ├── greenbone/cycle01/ · cycle01b/ · cycle02/   ← triage, evidence and reports per cycle
+│   └── nmap-nse/cycle02/        ← planned, same cycle names
 └── comparison/                  ← Greenbone vs Nmap NSE, same target/state
 ```
-- [ ] Repo cleanup: replace `scans/nessus/` with `scans/nmap-nse/` and remove any "Nessus later" mentions from the README
+- [x] Repo cleanup (2027-01-01): replace `scans/nessus/` with `scans/nmap-nse/` and remove any "Nessus later" mentions from the README
 - Faster plan (2026-12-30): **A** feed update + Stage 4 short version + isolation tests · **B** baseline scan + triage top findings (CVSS + KEV + EPSS + exposure) · **C** fix 3–5 findings, rescan/verify, final README explaining every step
 
 ## Stage 4 — Firewall + isolation tests (must pass before first scan)
@@ -157,9 +157,20 @@ INPUT rule plan on vl-scanner01 (iptables, Docker-aware):
   - Before scan 1: create the SSH scan account (rights still to decide: normal user vs sudo; optional extra sudo scan in round 1 only) · take the unpatched snapshot · sync the Greenbone feed, then freeze it until round 2 is done
   - Triage: group findings by package, analyse only the top 5–10 in depth (KEV, EPSS, exposure) · EPSS changes daily and KEV can change → record the lookup date for round 1 and round 2 separately
   - PHP: 5 critical CVEs fixed upstream 2026-12-17 → check Ubuntu's fix status and whether each one is really exposed here (2 of them need `mod_php`)
+  - **Extra test at the end: "patched ≠ secure".** After round 2: snapshot, add the unsafe WebDAV setting on purpose, repeat the harmless upload test, scan, fix, verify, roll back
   - Still open: asset context (owner, users, data, impact of downtime) → SLA deadlines
 - **Later cycles (ideas):** Squid or BIND as additional services
-- **Cycle 01b = A1 — on msf2 (own mini-cycle; naming proposed 2027-01-01: cycles follow the target → 01b = msf2 follow-up, 02 = ubu01 incl. A2):** **unauthenticated vs authenticated (SSH) Greenbone scan only — no Nmap NSE** (msf2 too old / too many vulnerabilities for a meaningful NSE comparison; NSE runs in cycle 02). Package versions visible from inside, patches impossible (EOL) · close deferred quick wins (r-services, dRuby, PostgreSQL) · Greenbone override for the mitigated PHP version finding. Start from msf2 snapshot `cycle01`.
+- **Cycle 01b = A1 — on msf2 (own mini-cycle; naming confirmed 2027-01-01: cycles follow the target → 01b = msf2 follow-up, 02 = ubu01 incl. A2):** **unauthenticated vs authenticated (SSH) Greenbone scan only — no Nmap NSE** (msf2 too old / too many vulnerabilities for a meaningful NSE comparison; NSE runs in cycle 02). Package versions visible from inside, patches impossible (EOL) · close deferred quick wins (r-services, dRuby, PostgreSQL) · Greenbone override for the mitigated PHP version finding. Start from msf2 snapshot `cycle01`.
+  - **Progress 2027-01-01** · feeds frozen for the cycle: NVT 20270101T0548 · SCAP 20261231T0215 · CERT 20261231T0422 · GVMD_DATA 20270101T0502
+    - [x] Scan account `gvmscan` (normal user, no sudo)
+    - [x] `04-unauth-msf2`: 55 findings
+    - [x] First run of `05-auth-msf2` stopped: no SSH login (old algorithms refused by libssh) and Tomcat hung (`OutOfMemoryError`)
+    - [x] SSH exception in the scanner container, for msf2 only (`configs/ospd-openvas-ssh_config`)
+    - [x] `05-auth-msf2`: 230 findings · `06-unauth-ssh`: `user:user` also found without a credential
+    - [x] Fixes: WebDAV, AJP 8009, accounts `user`/`service`, dRuby, r-services, Telnet, TFTP, PostgreSQL, SSH `AllowUsers` · reboot test passed
+    - [x] `07-verify-msf2-auth`: 213 findings, 16 fixed, 0 new, 1 not tested (Tomcat hung)
+    - [ ] Decisions: Shellshock, VNC, TWiki, UnrealIRCd, EasyPHP/phpinfo, Pidgin, package advisories
+    - [ ] Override for USN-1437-1 · triage 01b · debrief 04
 - **Comparison: Greenbone vs Nmap NSE** (replaces the dropped Nessus comparison — no extra disk). **Decided 2026-12-31: runs inside cycle 02 on `vl-target-ubu01`** (msf2 too old, too many vulnerabilities). Core of cycle 02 together with A2: **3 scans per round, 6 reports in total**, one after the other, same order both rounds: (1) Nmap NSE → (2) Greenbone unauthenticated → (3) Greenbone authenticated. Round 1 before patching → compare → patch → round 2 → compare. Rules: `--script "vuln and not dos"`; `vulners` sends service versions to an external API → decide deliberately / document. Output → `comparison/`.
 - **Last — Phase 2 (merges with SOC Labs):** authenticated scan of `pb-victim-win10` over WireGuard · Windows patching · "scan or attack?" from Elastic Defend.
 

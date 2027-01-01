@@ -1,0 +1,13 @@
+PUT php: 404
+PUT html: 405
+DVWA: 200
+Tomcat: 401
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2027-01-01 21:18 CET
+Nmap scan report for 192.168.77.129
+Host is up (0.00033s latency).
+
+PORT     STATE  SERVICE
+8009/tcp closed ajp13
+8180/tcp open   unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds

@@ -9,7 +9,7 @@
 | Feeds | NVT 20261230T0600 · SCAP 20261230T0215 · CERT 20261230T0419 · GVMD_DATA 20261230T0502 |
 | Report filter | `levels=chml min_qod=70 apply_overrides=0` |
 | Results | **65 findings** (of 621 raw results incl. log level / low QoD): **13 Critical · 7 High · 39 Medium · 6 Low** |
-| Raw data | `01-baseline-msf2.csv`, `01-baseline-msf2.pdf` |
+| Raw data | `01-baseline-msf2/01-baseline-msf2.csv`, `01-baseline-msf2/01-baseline-msf2.pdf` |
 
 ---
 
@@ -92,7 +92,7 @@ Verified each fix twice: **vulnerability gone** (nmap closed / curl 401 / exploi
 
 ### 5.2 Verification rescan
 
-Task `02-verify-msf2` — same target, same scan config (Full and fast), unauthenticated. 2026-12-31 14:00–17:30 (3 h 30 min vs 52 min baseline). Report: `../02-verify-msf2/02-verify-msf2.{csv,pdf}`, same filter (`levels=chml min_qod=70`).
+Task `02-verify-msf2` — same target, same scan config (Full and fast), unauthenticated. 2026-12-31 14:00–17:30 (3 h 30 min vs 52 min baseline). Report: `02-verify-msf2/02-verify-msf2.{csv,pdf}`, same filter (`levels=chml min_qod=70`).
 
 **Totals**
 
@@ -122,7 +122,7 @@ Task `02-verify-msf2` — same target, same scan config (Full and fast), unauthe
 
 **Tomcat retest (17:55):** clean restart, then `/` 200 · manager with `tomcat:tomcat` 401 · 50 rapid requests all 401 · `/` still 200 (`08-tomcat-retest-load.txt`). The empty user database alone does not crash Tomcat — the crash needs scanner-specific load.
 
-**Targeted rescan `03-verify-tomcat` (18:52–18:59, port list `T:8180`, Full and fast):** 0 Critical / 0 High / 2 Medium / 2 Low · Tomcat stayed up the whole time. All three default-credential findings absent → **Fix 4 verified by the scanner**. `cal2.jsp XSS` is back (CVSS 4.3, never fixed) → confirms the plugins ran and that its absence in report 02 was false. Remaining 8180 finding: cleartext Basic Auth (Medium) — Tomcat still prompts for a login over HTTP, it just has no accounts. Report: `../03-verify-tomcat/03-verify-tomcat.{csv,pdf}`.
+**Targeted rescan `03-verify-tomcat` (18:52–18:59, port list `T:8180`, Full and fast):** 0 Critical / 0 High / 2 Medium / 2 Low · Tomcat stayed up the whole time. All three default-credential findings absent → **Fix 4 verified by the scanner**. `cal2.jsp XSS` is back (CVSS 4.3, never fixed) → confirms the plugins ran and that its absence in report 02 was false. Remaining 8180 finding: cleartext Basic Auth (Medium) — Tomcat still prompts for a login over HTTP, it just has no accounts. Report: `03-verify-tomcat/03-verify-tomcat.{csv,pdf}`.
 
 **Expected vs actual:** a version-based PHP finding was expected to remain after the mitigation; the baseline only had the *active* check, so nothing version-based was left to stay. Prediction recorded as wrong.
 
@@ -157,3 +157,17 @@ Task `02-verify-msf2` — same target, same scan config (Full and fast), unauthe
 - **Supervisors restart what you kill.** Killing the Tomcat JVM three times only produced new PIDs (13447 → 14680 → 15230 → 15692) — the root `jsvc` parents respawned it. Stopping a service means stopping its supervisor (same idea as systemd, Docker restart policies, malware persistence).
 - **Clock drift.** msf2's clock was ~18 h behind (showed Dec 30 22:50 at real Dec 31 16:50) — every log timestamp on the target had to be translated.
 - In production, account removal (Tomcat) and the rewrite rule would go through change management and the application owner first.
+
+---
+
+## Addendum, 2027-01-01
+
+The original triage above is unchanged. A later review of the baseline CSV found these points:
+
+- **Three High findings had no decision:** HTTP PUT/DELETE on `/dav/` (80), EasyPHP (80) and OpenSSL CCS (5432).
+- **`/dav/` was the important one.** It has no CVE, so EPSS and KEV say nothing about it. A harmless test in cycle 01b showed that an uploaded PHP file is executed without a login. The scanner rated it 7.5; own rating: Critical (9.8). Fixed in cycle 01b.
+- **The Tomcat EPSS value (0.784) does not apply.** CVE-2009-3548 describes the Windows installer of Tomcat; this target runs Linux. The fix was still right, because the scanner logged in with default credentials. The reason is exposure, not EPSS.
+- **End of life is not the root cause of everything.** Backdoors, weak passwords and unsafe settings would also exist on a patched system.
+- **SSH was not fully tested.** The scanner could not open an SSH connection to this old server, so the weak login `user:user` was missing from scans 01 and 02. Found and fixed in cycle 01b.
+
+**Method change:** every Critical and High finding gets a written decision (fix, defer or accept). Findings without a CVE are judged on exposure.

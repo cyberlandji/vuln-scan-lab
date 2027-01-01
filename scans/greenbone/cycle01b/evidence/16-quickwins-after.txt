@@ -1,0 +1,16 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2027-01-01 21:45 CET
+Nmap scan report for 192.168.77.129
+Host is up (0.00028s latency).
+
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+23/tcp   closed telnet
+80/tcp   open   http
+512/tcp  closed exec
+513/tcp  closed login
+514/tcp  closed shell
+5432/tcp closed postgresql
+8180/tcp open   unknown
+8787/tcp closed msgsrvr
+
+Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds

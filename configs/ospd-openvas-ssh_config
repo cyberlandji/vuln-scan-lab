@@ -1,0 +1,6 @@
+# Goes to /etc/ssh/ssh_config INSIDE the ospd-openvas container.
+# libssh 0.11.5 refuses the old SSH algorithms of Metasploitable 2 (OpenSSH 4.7).
+# The exception applies to this one target only. Lost when the container is recreated.
+Host 192.168.77.129
+    HostKeyAlgorithms ssh-rsa
+    MACs hmac-sha1

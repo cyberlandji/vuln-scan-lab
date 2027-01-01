@@ -2,7 +2,7 @@
 
 **Dates:** 2026-12-30 → 2026-12-31 · **Target:** `vl-target-msf2` (Metasploitable 2, 192.168.77.129) · **Scanner:** Greenbone Community Edition, unauthenticated, *Full and fast*
 
-Full triage, decision table and rescan comparison: [`scans/greenbone/01-baseline-msf2/triage.md`](../../scans/greenbone/01-baseline-msf2/triage.md)
+Full triage, decision table and rescan comparison: [`scans/greenbone/cycle01/triage.md`](../../scans/greenbone/cycle01/triage.md)
 
 ---
 
@@ -68,10 +68,10 @@ Key observations:
 
 ## 6. Evidence
 
-All in [`scans/greenbone/01-baseline-msf2/evidence/`](../../scans/greenbone/01-baseline-msf2/evidence/), numbered per fix:
+All in [`scans/greenbone/cycle01/evidence/`](../../scans/greenbone/cycle01/evidence/), numbered per fix:
 `00` baseline nmap · `01` vsftpd · `02` DistCC · `03` ingreslock · `04` Tomcat · `05` PHP-CGI (including the failed first attempt) · `06` post-reboot verification · `07` Tomcat crash during scan · `08` Tomcat retest.
 
-Reports: `01-baseline-msf2.{csv,pdf}` · `../02-verify-msf2/02-verify-msf2.{csv,pdf}` · `../03-verify-tomcat/` (targeted 8180 rescan).
+Reports, all in `scans/greenbone/cycle01/`: `01-baseline-msf2/` · `02-verify-msf2/` · `03-verify-tomcat/` (targeted 8180 rescan).
 
 ## 7. Next
 
